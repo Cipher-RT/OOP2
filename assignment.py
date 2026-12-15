@@ -69,7 +69,7 @@ class User:
             self.__Password = new
             return True
         return False
-        
+
         pass
 
 
@@ -77,4 +77,35 @@ class User:
 class Clock:
     def __init__(self):
         # Write your code here
+        self.__Hours = 0
+        self.__Minutes = 0
+
+    def SetTime(self, pHours, pMinutes):
+        if (pHours >= 0 and pHours < 24) and (pMinutes >= 0 and pMinutes < 60):
+            self.__Hours = pHours
+            self.__Minutes = pMinutes
+            return True
+        return False
+
+    def GetTime(self):
+        out = ""
+        if self.__Hours < 10:
+            out = out + "0" + str(self.__Hours)
+        else:
+            out = out + str(self.__Hours)
+        out = out + ":"
+        if self.__Minutes < 10:
+            out = out + "0" + str(self.__Minutes)
+        else:
+            out = out + str(self.__Minutes)
+        return out
+
+    def AddMinute(self):
+        self.__Minutes += 1
+        if self.__Minutes == 60:
+            self.__Minutes = 0
+            self.__Hours += 1
+            if self.__Hours == 24:
+                self.__Hours = 0
+
         pass
