@@ -6,6 +6,14 @@
 class Player:
     def __init__(self, pName):
         # Write your code here
+        self.__Name=pName #string
+        self.__Score=0  #Integer
+    def GetName(self):
+        return self.__Name
+    def GetScore(self):
+        return self.__Score
+    def AddPoints(self,amount):
+        self.__Score+=amount
         pass
 
 # Exercise 2
