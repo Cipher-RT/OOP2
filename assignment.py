@@ -44,7 +44,7 @@ class Product:
         return False
 
     def SetPrice(self, amount):
-        if amount >= 0:
+        if amount > 0:
             self.__Price = amount
             return True
         return False
@@ -55,6 +55,21 @@ class Product:
 class User:
     def __init__(self, pUsername, pPassword):
         # Write your code here
+        self.__Username = pUsername
+        self.__Password = pPassword
+
+    def GetUsername(self):
+        return self.__Username
+
+    def CheckPassword(self, passs):
+        return passs == self.__Password
+
+    def SetPassword(self, old, new):
+        if old == self.__Password and len(new) >= 8:
+            self.__Password = new
+            return True
+        return False
+        
         pass
 
 
